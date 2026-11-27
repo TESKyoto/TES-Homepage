@@ -27,7 +27,7 @@ window.TES_CONFIG = {
     instagramUrl: "",
     instagramQrImageUrl: "",
     // Paste your Sample Lesson booking link here later
-    sampleLessonUrl: "",
+    sampleLessonUrl: "https://forms.gle/iKFfZ8XoXL35b7Pe9",
     // Paste your Google Form "Embed" src URL here (e.g., "https://docs.google.com/forms/d/e/.../viewform?embedded=true")
     contactFormEmbedUrl: "",
     // Your school YouTube channel
