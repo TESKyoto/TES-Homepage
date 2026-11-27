@@ -16,7 +16,7 @@ window.TES_CONFIG = {
     nameJa: "寺子屋イングリッシュスタジオ (TES)",
     taglineEn: "Student Portal, Homework & Study Resources",
     taglineJa: "生徒用ポータル・宿題提出・学習教材ライブラリ",
-    email: "jeskyoto@gmail.com",
+    email: "TESkyoto@gmail.com",
     locationEn: "10-6 Yoshidanakaojicho, Sakyo Ward, Kyoto 606-8313",
     locationJa: "〒606-8313 京都府京都市左京区吉田中大路町10-6",
     // Paste your LINE Official Account URL here when ready (leave "" to hide)
