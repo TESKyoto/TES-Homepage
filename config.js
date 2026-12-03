@@ -33,7 +33,7 @@ window.TES_CONFIG = {
     // Your school YouTube channel
     youtubeChannelUrl: "https://www.youtube.com/@terakoya1067",
     // Optional: Paste a free YouTube Data API v3 key to auto-update playlist dropdown titles
-    youtubeApiKey: ""
+    youtubeApiKey: "AIzaSyDV2BUwKPWgympcGUrR50rL_fas8GynFY4"
   },
 
   /**

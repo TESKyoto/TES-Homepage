@@ -491,19 +491,27 @@
           } catch (e) {}
         }
 
-        fetch(
-          `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${encodeURIComponent(
-            v.youtubeId
-          )}&key=${encodeURIComponent(apiKey)}`
-        )
-          .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
-            const titles = data.items.map((item) => item.snippet.title);
+        const fetchAllPages = async () => {
+          let titles = [];
+          let pageToken = "";
+          do {
+            const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${encodeURIComponent(
+              v.youtubeId
+            )}&key=${encodeURIComponent(apiKey)}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+            const r = await fetch(url);
+            if (!r.ok) break;
+            const data = await r.json();
+            if (!data || !Array.isArray(data.items)) break;
+            titles = titles.concat(data.items.map((item) => item.snippet.title));
+            pageToken = data.nextPageToken || "";
+          } while (pageToken);
+
+          if (titles.length > 0) {
             sessionStorage.setItem(cacheKey, JSON.stringify(titles));
             sel.innerHTML = titles.map((title, i) => `<option value="${i + 1}">${title}</option>`).join("");
-          })
-          .catch(() => {});
+          }
+        };
+        fetchAllPages().catch(() => {});
       });
     }
   }
