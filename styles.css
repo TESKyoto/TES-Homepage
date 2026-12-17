@@ -879,13 +879,13 @@ a {
 
 .winter-banner-flake {
   flex-shrink: 0;
-  width: 78px;
-  height: 78px;
-  border-radius: 22px;
+  width: 117px;
+  height: 117px;
+  border-radius: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 3.1rem;
+  font-size: 4.65rem;
   line-height: 1;
   background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(236, 208, 120, 0.12));
   border: 1.5px solid var(--gold-bright);
@@ -988,9 +988,9 @@ body.winter-theme .lb-embed-wrap {
     padding: 20px;
   }
   .winter-banner-flake {
-    width: 62px;
-    height: 62px;
-    font-size: 2.4rem;
+    width: 93px;
+    height: 93px;
+    font-size: 3.6rem;
   }
   .winter-hero-flake {
     width: 68px;
