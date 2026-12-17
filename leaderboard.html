@@ -29,7 +29,8 @@
     }
   </style>
 </head>
-<body>
+<body class="winter-theme">
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav-inner">
@@ -58,8 +59,13 @@
   <main>
     <section class="page-header">
       <div class="container">
-        <h1>❄️ Winter Study Leaderboard</h1>
-        <p>Check off your completed Winter Study worksheets and see everyone's progress!<span class="ja-sub" style="display:block;margin-top:4px;">冬休みプリントの進捗をチェックしよう</span></p>
+        <div class="winter-header-row">
+          <span class="winter-hero-flake" aria-hidden="true">❄️</span>
+          <div>
+            <h1>Winter Study Leaderboard</h1>
+            <p>Check off your completed Winter Study worksheets and see everyone's progress!<span class="ja-sub" style="display:block;margin-top:4px;">冬休みプリントの進捗をチェックしよう</span></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -110,6 +116,72 @@
         .find(b => b.getAttribute("onclick")?.includes(`'${urlClass}'`));
       selectGrade(urlClass, matchBtn);
     }
+
+    (function initSnowfall() {
+      const canvas = document.getElementById("snow-canvas");
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const targetCount = Math.min(95, Math.max(40, Math.floor((width * height) / 18000)));
+        while (flakes.length < targetCount) {
+          flakes.push(createFlake(true));
+        }
+        if (flakes.length > targetCount) {
+          flakes.length = targetCount;
+        }
+      }
+
+      function createFlake(randomY) {
+        return {
+          x: Math.random() * (width || window.innerWidth),
+          y: randomY ? Math.random() * (height || window.innerHeight) : -10,
+          r: 1.5 + Math.random() * 3.2,
+          speedY: 0.55 + Math.random() * 1.25,
+          swayAmp: 0.35 + Math.random() * 0.65,
+          swayFreq: 0.008 + Math.random() * 0.015,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.55
+        };
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.speedY;
+          f.phase += f.swayFreq;
+          f.x += Math.sin(f.phase) * f.swayAmp;
+
+          if (f.y > height + 10) {
+            flakes[i] = createFlake(false);
+          } else if (f.x > width + 10) {
+            f.x = -10;
+          } else if (f.x < -10) {
+            f.x = width + 10;
+          }
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      tick();
+    })();
   </script>
 </body>
 </html>
