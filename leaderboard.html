@@ -70,10 +70,15 @@
           <a href="https://drive.google.com/drive/u/1/folders/1nk53Grw-YlHVF_SGiN6MMkfAZR5hEFBt" target="_blank" rel="noopener" class="btn btn-primary"><span>Open Winter Study Folder<span class="ja-sub">冬休みフォルダを開く</span></span></a>
         </div>
 
+        <div class="filter-bar" id="grade-selector" style="margin-bottom:20px;">
+          <button class="filter-btn" type="button" onclick="selectGrade('JHS2', this)">JHS 2 <span class="ja-sub">中2</span></button>
+          <button class="filter-btn" type="button" onclick="selectGrade('HS2', this)">HS 2 <span class="ja-sub">高2</span></button>
+        </div>
+
         <div class="lb-embed-wrap" id="lb-container">
           <div class="lb-setup-note" id="lb-placeholder">
-            <h3>Almost ready!</h3>
-            <p>Paste your deployed Google Apps Script Web App URL into <code>WEB_APP_URL</code> in <code>leaderboard.html</code> to load the live leaderboard here.</p>
+            <h3>Select your grade above</h3>
+            <p>Choose your class to view the Winter Study Leaderboard and mark your progress.</p>
           </div>
         </div>
       </div>
@@ -90,12 +95,20 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
   <script>
-    // Paste your deployed Google Apps Script Web App URL below:
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz5ZeIOQZJ5TKZQiKWFXWNIQtDTIlpjJgRYHJuEs6qd0xth8TJ58jZfQQej05qwt0lw/exec";
 
-    if (WEB_APP_URL) {
+    function selectGrade(className, btn) {
+      document.querySelectorAll("#grade-selector .filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
       const container = document.getElementById("lb-container");
-      container.innerHTML = `<iframe class="lb-frame" src="${WEB_APP_URL}" title="Winter Study Leaderboard"></iframe>`;
+      container.innerHTML = `<iframe class="lb-frame" src="${WEB_APP_URL}?class=${encodeURIComponent(className)}" title="${className} Winter Study Leaderboard"></iframe>`;
+    }
+
+    const urlClass = new URLSearchParams(window.location.search).get("class");
+    if (urlClass) {
+      const matchBtn = Array.from(document.querySelectorAll("#grade-selector .filter-btn"))
+        .find(b => b.getAttribute("onclick")?.includes(`'${urlClass}'`));
+      selectGrade(urlClass, matchBtn);
     }
   </script>
 </body>
